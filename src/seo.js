@@ -4,6 +4,8 @@ import { getArticles, getSeedArticles } from './utils/storage';
 import { getPracticeAreas, getFaqs, getSettings } from './utils/contentStore';
 import { getServiceBySlug, getServiceGroups } from './services/store.js';
 import { getGuides, getGuideBySlug } from './content/propertyGuides';
+import { getPublishedFaqs } from './knowledge/faqEngine.js';
+import { getAllFaqCategories } from './knowledge/faqCategories.js';
 
 /**
  * Central SEO configuration for Pluto Associates (Vite + React SPA).
@@ -170,7 +172,7 @@ export const ROUTES = {
     robots: 'index, follow',
   },
   '/404': {
-    title: 'Page Not Found ,  Pluto Associates',
+    title: 'Page Not Found | Pluto Associates',
     description: 'The page you are looking for could not be found. Explore Pluto Associates legal services in Nepal.',
     keywords: '',
     canonical: null,
@@ -180,7 +182,7 @@ export const ROUTES = {
 };
 
 const ADMIN_ROUTE = {
-  title: 'Admin ,  Pluto Associates',
+  title: 'Admin | Pluto Associates',
   description: '',
   keywords: '',
   canonical: null,
@@ -338,11 +340,11 @@ function decorateRoute(route) {
 
 function practiceAreaMeta(area) {
   const I = identity();
-  const desc = clipDesc(area.desc || area.heading || area.title);
+  const desc = clipDesc(area.seoDescription || area.desc || area.heading || area.title);
   return {
-    title: `${area.heading || area.title} | Pluto Associates Nepal`,
+    title: area.seoTitle || `${area.heading || area.title} | Pluto Associates Nepal`,
     description: desc,
-    keywords: `${area.title}, legal services Nepal, ${area.title} lawyer, Pluto Associates law firm Nepal`,
+    keywords: area.keywords || `${area.title}, legal services Nepal, ${area.title} lawyer, Pluto Associates law firm Nepal`,
     canonical: `/practice-areas/${area.id}`,
     ogType: 'website',
     robots: 'index, follow',
@@ -734,6 +736,37 @@ export function buildJsonLd(path) {
         })),
       });
     }
+    if (area.reviewer) {
+      graph.push({
+        '@type': 'Person',
+        '@id': `${I.url}${area.reviewer.href || '/teams/'}#sudeep-nepal`,
+        name: area.reviewer.name,
+        jobTitle: area.reviewer.role,
+        url: `${I.url}${area.reviewer.href || '/teams/'}`,
+        worksFor: {
+          '@type': 'LegalService',
+          name: I.legalName,
+          url: I.url,
+        },
+      });
+    }
+    const faqCatIds = getAllFaqCategories()
+      .filter((c) => (c.practiceAreas || []).includes(area.id))
+      .map((c) => c.id);
+    let areaFaqs = getPublishedFaqs()
+      .filter((f) => faqCatIds.includes(f.category))
+      .sort((a, b) => Number(b.category === area.id) - Number(a.category === area.id));
+    if (area.faqLimit) areaFaqs = areaFaqs.slice(0, area.faqLimit);
+    if (areaFaqs.length) {
+      graph.push({
+        '@type': 'FAQPage',
+        mainEntity: areaFaqs.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: { '@type': 'Answer', text: f.answer },
+        })),
+      });
+    }
     return { '@context': 'https://schema.org', '@graph': graph };
   }
 
@@ -839,7 +872,7 @@ export function buildJsonLd(path) {
       ]),
       {
         '@type': 'Service',
-        name: service.name,
+        name: service.h1 || service.name,
         url: svcUrl,
         image,
         description: desc,
@@ -953,10 +986,37 @@ export function buildJsonLd(path) {
     return { '@context': 'https://schema.org', '@graph': graph };
   }
 
+  if (path === '/contact') {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        breadcrumbLd([
+          { name: 'Home', path: '/' },
+          { name: 'Contact Us', path: '/contact' },
+        ]),
+        {
+          '@type': 'ContactPage',
+          name: 'Contact Pluto Associates',
+          url: `${I.url}/contact`,
+          description: ROUTES['/contact'].description,
+          inLanguage: 'en',
+          isPartOf: { '@type': 'WebSite', name: I.orgName, url: I.url },
+          telephone: I.telephone,
+          email: I.email,
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: I.address.streetAddress,
+            addressLocality: I.address.addressLocality,
+            addressCountry: I.address.addressCountry,
+          },
+        },
+      ],
+    };
+  }
+
   const map = {
     '/about': 'About Us',
     '/publications': 'Publications',
-    '/contact': 'Contact Us',
   };
   if (map[path]) {
     return {
