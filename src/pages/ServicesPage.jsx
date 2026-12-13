@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import PublicNavbar from '../components/PublicNavbar';
 import PublicFooter from '../components/PublicFooter';
+import CorporateServicesShowcase from '../components/CorporateServicesShowcase';
 import { WhatsAppPopup } from '../components/PublicUtils';
 import hero1 from '../assets/hero-1.jpeg';
 import { getServiceGroups } from '../services/store';
@@ -9,6 +10,8 @@ import { getServiceGroups } from '../services/store';
 export default function ServicesPage() {
   const { hash } = useLocation();
   const groups = getServiceGroups();
+  const corporateGroup = groups.find((g) => g.id === 'business');
+  const otherGroups = groups.filter((g) => g.id !== 'business');
   const total = groups.reduce((n, g) => n + g.services.length, 0);
 
   useEffect(() => {
@@ -35,10 +38,21 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <CorporateServicesShowcase group={corporateGroup} />
+
       <section className="py-16 lg:py-24 bg-[#f6f7f8]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <span className="text-[0.7rem] font-semibold tracking-[3px] uppercase text-gold">More practice groups</span>
+              <h2 className="font-serif text-navy text-[clamp(1.6rem,3vw,2.2rem)] leading-tight mt-3">Other legal services</h2>
+            </div>
+            <p className="max-w-md text-sm leading-relaxed text-text-body">
+              Disputes, family, employment, intellectual property and cross-border matters, organised by the team that handles them.
+            </p>
+          </div>
           <div className="grid lg:grid-cols-2 gap-6">
-            {groups.map((g, i) => (
+            {otherGroups.map((g, i) => (
               <div
                 key={g.id}
                 id={'group-' + g.id}

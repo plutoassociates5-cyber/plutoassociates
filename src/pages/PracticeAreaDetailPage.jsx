@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import PublicNavbar from '../components/PublicNavbar';
 import PublicFooter from '../components/PublicFooter';
+import CorporatePracticeServices from '../components/CorporatePracticeServices';
 import { WhatsAppPopup } from '../components/PublicUtils';
 import { getPracticeAreas } from '../utils/contentStore';
 import { getPublishedFaqs } from '../knowledge/faqEngine';
@@ -125,17 +126,24 @@ export default function PracticeAreaDetailPage() {
             )}
 
             {area.services && area.services.length > 0 && (
-              <div className="mt-10">
-                <h2 className="font-serif text-2xl text-navy mb-5">{area.servicesHeading || 'Our Services'}</h2>
-                <ul className="list-none p-0 m-0 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {area.services.map((s, i) => (
-                    <li key={i} className="flex items-start gap-2.5 text-[0.95rem] text-text-body bg-white border border-light-gray rounded-lg p-3.5">
-                      <span className="w-4 h-4 mt-0.5 rounded-full bg-gold/15 text-gold text-[0.6rem] font-bold flex items-center justify-center shrink-0">✓</span>
-                      <span>{s}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              area.id === 'corporate' ? (
+                <CorporatePracticeServices
+                  services={area.services}
+                  heading={area.servicesHeading}
+                />
+              ) : (
+                <div className="mt-10">
+                  <h2 className="font-serif text-2xl text-navy mb-5">{area.servicesHeading || 'Our Services'}</h2>
+                  <ul className="list-none p-0 m-0 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {area.services.map((s, i) => (
+                      <li key={i} className="flex items-start gap-2.5 text-[0.95rem] text-text-body bg-white border border-light-gray rounded-lg p-3.5">
+                        <span className="w-4 h-4 mt-0.5 rounded-full bg-gold/15 text-gold text-[0.6rem] font-bold flex items-center justify-center shrink-0">✓</span>
+                        <span>{s}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )
             )}
 
             {area.how && area.how.length > 0 && (

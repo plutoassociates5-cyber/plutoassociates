@@ -7,6 +7,7 @@ import hero1 from '../assets/hero-1.jpeg';
 import { getServiceBySlug, getPublishedServices, getServiceGroups } from '../services/store';
 import { getPublishedArticles } from '../seo';
 import { getGroupById } from '../services/taxonomy';
+import { getCorporateShowcase } from '../services/corporateShowcase';
 
 export default function ServiceDetailPage() {
   const { slug } = useParams();
@@ -48,13 +49,15 @@ export default function ServiceDetailPage() {
   const group = getGroupById(service.group);
   const toggle = (i) => setOpen((prev) => ({ ...prev, [i]: !prev[i] }));
   const faqs = (service.faqs || []).filter((f) => f.q && f.a);
+  const showcase = getCorporateShowcase(service.slug);
+  const heroImage = showcase?.image || hero1;
 
   return (
     <div>
       <PublicNavbar />
 
-      <section className="relative bg-cover bg-center py-24 min-h-[360px] flex items-center" style={{ backgroundImage: `url(${hero1})` }}>
-        <div className="absolute inset-0 bg-gradient-to-br from-navy/90 to-navy/70" />
+      <section className="relative bg-cover bg-center py-24 min-h-[360px] flex items-center" style={{ backgroundImage: `url(${heroImage})` }}>
+        <div className="absolute inset-0 bg-gradient-to-br from-navy/95 via-navy/85 to-navy/60" />
         <div className="relative z-10 pt-[60px] px-4 sm:px-6 lg:px-8 max-w-[1100px] mx-auto w-full">
           <nav className="text-[0.72rem] text-white/60 mb-4" aria-label="Breadcrumb">
             <Link to="/" className="hover:text-gold no-underline">Home</Link>
