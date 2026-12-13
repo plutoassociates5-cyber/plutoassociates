@@ -9,7 +9,7 @@
  * duplicates, and emits structured data (schema.org) for SEO.
  */
 import { getFaqs, saveFaqs, slugify } from '../utils/contentStore.js';
-import { getServices } from '../services/store.js';
+import { getPublishedServices } from '../services/store.js';
 import { getFaqCategory } from './faqCategories.js';
 
 /* ------------------------------------------------------------------ */
@@ -112,7 +112,7 @@ function enrich(raw, all, settings, services) {
 /* ------------------------------------------------------------------ */
 
 export function getFaqList() {
-  const services = getServices();
+  const services = getPublishedServices();
   const rawList = getFaqs();
   const enriched = [];
   for (const f of rawList) enriched.push(enrich(f, rawList, null, services));

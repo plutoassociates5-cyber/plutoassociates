@@ -4,7 +4,7 @@ import PublicNavbar from '../components/PublicNavbar';
 import PublicFooter from '../components/PublicFooter';
 import { WhatsAppPopup } from '../components/PublicUtils';
 import hero1 from '../assets/hero-1.jpeg';
-import { getServiceBySlug, getPublishedServices, getServiceGroups } from '../services/store';
+import { getServiceBySlug, getPublishedServices } from '../services/store';
 import { getPublishedArticles } from '../seo';
 import { getGroupById } from '../services/taxonomy';
 import { getCorporateShowcase } from '../services/corporateShowcase';
@@ -38,7 +38,7 @@ export default function ServiceDetailPage() {
           <div className="text-center px-4">
             <h1 className="font-serif text-navy text-3xl mb-3">Service not found</h1>
             <p className="text-text-body mb-6">The service you're looking for may have moved or been unpublished.</p>
-            <Link to="/services/" className="inline-flex px-6 py-3 bg-gold text-navy font-sans text-sm font-semibold no-underline">← Back to Our Services</Link>
+            <Link to="/services/" className="inline-flex px-6 py-3 bg-gold text-navy font-sans text-sm font-semibold no-underline">← Back to Corporate Services</Link>
           </div>
         </section>
         <PublicFooter />
@@ -47,6 +47,7 @@ export default function ServiceDetailPage() {
   }
 
   const group = getGroupById(service.group);
+  const corporateServices = getPublishedServices();
   const toggle = (i) => setOpen((prev) => ({ ...prev, [i]: !prev[i] }));
   const faqs = (service.faqs || []).filter((f) => f.q && f.a);
   const showcase = getCorporateShowcase(service.slug);
@@ -62,7 +63,7 @@ export default function ServiceDetailPage() {
           <nav className="text-[0.72rem] text-white/60 mb-4" aria-label="Breadcrumb">
             <Link to="/" className="hover:text-gold no-underline">Home</Link>
             <span className="mx-2">/</span>
-            <Link to="/services/" className="hover:text-gold no-underline">Our Services</Link>
+            <Link to="/services/" className="hover:text-gold no-underline">Corporate Services</Link>
             <span className="mx-2">/</span>
             <span className="text-gold">{service.name}</span>
           </nav>
@@ -269,19 +270,25 @@ export default function ServiceDetailPage() {
             </div>
 
             <div className="bg-white border border-light-gray rounded-2xl p-6">
-              <h3 className="font-serif text-navy text-base mb-4">Other practice groups</h3>
-              <div className="flex flex-col gap-1">
-                {getServiceGroups().map((g) => (
-                  <Link
-                    key={g.id}
-                    to={'/services/#group-' + g.id}
-                    className="flex items-center gap-2.5 text-sm text-text-body no-underline hover:text-gold py-2 border-b border-light-gray last:border-b-0 transition-colors"
-                  >
-                    <span className="text-base">{g.icon}</span>
-                    <span className="flex-1">{g.name}</span>
-                    <span className="text-xs text-text-light">{g.count}</span>
-                  </Link>
-                ))}
+              <h3 className="font-serif text-navy text-base mb-4">Corporate services</h3>
+              <div className="flex flex-col">
+                {corporateServices.map((item) => {
+                  const current = item.slug === service.slug;
+                  return (
+                    <Link
+                      key={item.id}
+                      to={'/services/' + item.slug + '/'}
+                      className={`flex items-center gap-2.5 text-sm no-underline py-2.5 border-b border-light-gray last:border-b-0 transition-colors ${
+                        current ? 'text-gold' : 'text-text-body hover:text-gold'
+                      }`}
+                    >
+                      <span className="flex-1">{item.name}</span>
+                      <span className={current ? 'text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-gold' : 'text-xs text-text-light'}>
+                        {current ? 'Current' : '→'}
+                      </span>
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           </aside>

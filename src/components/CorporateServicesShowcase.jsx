@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { CORPORATE_SHOWCASE } from '../services/corporateShowcase';
 
-function ServiceCard({ service, index, featured }) {
+function ServiceCard({ service, index }) {
   const visual = CORPORATE_SHOWCASE[service.slug] || {};
   return (
     <CorporatePictureCard
@@ -11,7 +11,6 @@ function ServiceCard({ service, index, featured }) {
       kicker={visual.kicker}
       blurb={visual.blurb}
       index={index}
-      featured={featured}
     />
   );
 }
@@ -23,7 +22,6 @@ export function CorporatePictureCard({
   kicker = 'Corporate',
   blurb,
   index = 0,
-  featured = false,
   className = '',
 }) {
   const number = String(index + 1).padStart(2, '0');
@@ -31,53 +29,44 @@ export function CorporatePictureCard({
   return (
     <Link
       to={to}
-      className={`group relative overflow-hidden bg-navy border border-white/10 no-underline transition-all duration-500 hover:border-gold/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold ${
-        featured ? 'md:col-span-2 md:row-span-2' : ''
-      } ${className}`}
+      className={`group flex h-full flex-col overflow-hidden border border-[#dfe3e8] bg-white no-underline transition-all duration-300 hover:-translate-y-1 hover:border-gold/70 hover:shadow-[0_18px_40px_rgba(15,30,55,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold ${className}`}
     >
-      <img
-        src={image || '/images/corporate-law-nepal.jpg'}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover opacity-65 saturate-[0.85] transition-all duration-700 ease-out group-hover:scale-105 group-hover:opacity-45 group-hover:saturate-100"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/65 to-navy/10 transition-opacity duration-500 group-hover:from-navy/95 group-hover:via-navy/45" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_0%,rgba(201,168,76,0.18),transparent_45%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-
-      <div className="relative z-10 flex h-full flex-col justify-between p-5 sm:p-6">
-        <div className="flex items-start justify-between gap-4">
-          <span className="font-serif text-[0.7rem] tracking-[0.22em] text-gold/90">{number}</span>
-          <span className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-white/55 transition-colors duration-300 group-hover:text-gold">
-            {kicker}
-          </span>
-        </div>
-
-        <div>
-          <h3
-            className={`font-serif leading-tight text-white transition-colors duration-300 group-hover:text-gold ${
-              featured ? 'text-[clamp(1.7rem,2.4vw,2.35rem)]' : 'text-lg sm:text-xl'
-            }`}
-          >
-            {name}
-          </h3>
-          {blurb && (
-            <p
-              className={`mt-2.5 text-white/65 leading-relaxed ${
-                featured ? 'text-sm sm:text-[0.95rem] max-w-md' : 'text-[0.82rem] line-clamp-2'
-              }`}
-            >
-              {blurb}
-            </p>
-          )}
-          <span className="mt-4 inline-flex items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-gold">
-            Explore service
-            <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-          </span>
-        </div>
+      <div className="relative aspect-[16/10] overflow-hidden bg-[#e9edf1]">
+        <img
+          src={image || '/images/corporate-law-nepal.jpg'}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="h-full w-full object-cover saturate-[0.88] transition-all duration-700 ease-out group-hover:scale-[1.03] group-hover:saturate-100"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy/25 via-transparent to-transparent" />
+        <span className="absolute left-4 top-4 border border-white/20 bg-white/95 px-2.5 py-1 text-[0.56rem] font-semibold uppercase tracking-[0.18em] text-navy">
+          {kicker}
+        </span>
       </div>
 
-      <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gold transition-transform duration-500 group-hover:scale-x-100" />
+      <div className="flex flex-1 flex-col border-t-2 border-transparent p-5 transition-colors duration-300 group-hover:border-gold sm:p-6">
+        <div className="flex items-center justify-between gap-4">
+          <span className="text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-gold">
+            Service {number}
+          </span>
+          <span className="h-px w-8 bg-navy/15 transition-colors duration-300 group-hover:bg-gold/60" />
+        </div>
+
+        <h3 className="mt-3 font-serif text-[1.08rem] leading-snug text-navy sm:text-[1.18rem]">
+          {name}
+        </h3>
+        {blurb && (
+          <p className="mt-2.5 line-clamp-2 text-[0.82rem] leading-relaxed text-text-body">
+            {blurb}
+          </p>
+        )}
+
+        <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-navy/60 transition-colors duration-300 group-hover:text-gold">
+          Read more
+          <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+        </span>
+      </div>
     </Link>
   );
 }
@@ -86,58 +75,65 @@ export default function CorporateServicesShowcase({ group }) {
   if (!group || !group.services.length) return null;
 
   return (
-    <section
-      id="group-business"
-      className="relative scroll-mt-28 overflow-hidden bg-navy py-16 lg:py-24"
-    >
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.05]"
-        style={{
-          backgroundImage: 'radial-gradient(circle at 1px 1px, #c9a84c 1px, transparent 0)',
-          backgroundSize: '26px 26px',
-        }}
-      />
-      <div className="pointer-events-none absolute -left-32 top-0 h-[26rem] w-[26rem] rounded-full bg-gold/10 blur-3xl" />
-
-      <div className="relative mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 grid gap-8 lg:mb-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-gold">
+    <section id="group-business" className="scroll-mt-28 bg-[#f6f7f8] py-16 lg:py-24">
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-8 border-b border-navy/10 pb-9 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-16 lg:pb-12">
+          <div>
+            <span className="inline-flex items-center gap-3 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-gold">
               <span className="h-px w-8 bg-gold/70" />
               Corporate &amp; Business
             </span>
-            <h2 className="mt-5 font-serif text-[clamp(2rem,4.2vw,3.4rem)] leading-[1.08] text-white">
-              Corporate counsel for every <span className="italic text-gold">stage of growth</span>.
+            <h2 className="mt-5 max-w-[680px] font-serif text-[clamp(2rem,4vw,3.15rem)] leading-[1.08] text-navy">
+              Corporate and commercial <span className="italic text-gold">legal services</span>
             </h2>
-            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/65 sm:text-base">
-              {group.intro} The nine services below cover the full company lifecycle, from the first
-              registration filing to governance, transactions, contracts and tax.
+            <p className="mt-4 max-w-[620px] text-sm leading-relaxed text-text-light sm:text-base">
+              Clear, partner-led advice for companies, investors, founders and directors at every
+              stage of the business lifecycle in Nepal.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 lg:flex-col lg:items-end">
-            <span className="font-serif text-[0.7rem] uppercase tracking-[0.22em] text-white/40">
-              {String(group.services.length).padStart(2, '0')} services
-            </span>
-            <Link
-              to="/contact/"
-              className="inline-flex items-center gap-3 border border-gold/40 px-6 py-3 text-sm font-semibold text-gold no-underline transition-all duration-300 hover:border-gold hover:bg-gold hover:text-navy"
-            >
-              Discuss a corporate matter
-              <span>→</span>
-            </Link>
+          <div className="lg:pb-1">
+            <p className="text-sm leading-relaxed text-text-body sm:text-[0.95rem]">
+              {group.intro} The nine services below cover incorporation, foreign investment,
+              governance, transactions, contracts and tax compliance.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-5">
+              <span className="font-serif text-3xl leading-none text-navy">
+                {String(group.services.length).padStart(2, '0')}
+              </span>
+              <span className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-text-light">
+                Services
+              </span>
+              <span className="hidden h-8 w-px bg-navy/10 sm:block" />
+              <Link
+                to="/contact/"
+                className="inline-flex items-center gap-2 border-b-2 border-gold pb-1 text-sm font-semibold text-navy no-underline transition-colors duration-300 hover:text-gold"
+              >
+                Speak with the team
+                <span>→</span>
+              </Link>
+            </div>
           </div>
         </div>
 
-        <div className="grid auto-rows-[220px] grid-cols-1 gap-3 sm:grid-cols-2 lg:auto-rows-[230px] lg:grid-cols-4 lg:gap-4">
+        <div className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-6">
           {group.services.map((service, index) => (
-            <ServiceCard
-              key={service.id}
-              service={service}
-              index={index}
-              featured={index === 0}
-            />
+            <ServiceCard key={service.id} service={service} index={index} />
           ))}
+        </div>
+
+        <div className="mt-10 flex flex-col gap-4 border-t border-navy/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-2xl text-sm leading-relaxed text-text-body">
+            Not sure which service fits? Describe the matter and we will tell you what is required,
+            what it costs and how long it should take.
+          </p>
+          <Link
+            to="/contact/"
+            className="inline-flex items-center gap-2 self-start border border-navy px-6 py-3 text-sm font-semibold text-navy no-underline transition-colors duration-300 hover:border-gold hover:bg-gold sm:self-auto"
+          >
+            Request a consultation
+            <span>→</span>
+          </Link>
         </div>
       </div>
     </section>

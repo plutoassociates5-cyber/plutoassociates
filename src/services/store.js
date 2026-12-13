@@ -201,6 +201,7 @@ export function getServices() {
 export function getPublishedServices() {
   const now = Date.now();
   return getServices().filter((s) => {
+    if (s.group !== 'business') return false;
     if (s.status !== 'published') return false;
     if (s.scheduledAt && new Date(s.scheduledAt).getTime() > now) return false;
     return true;

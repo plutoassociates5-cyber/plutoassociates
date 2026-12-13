@@ -15,7 +15,7 @@ export default function CorporatePracticeServices({ services, heading }) {
         </span>
       </div>
 
-      <div className="grid auto-rows-[220px] grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6">
         {services.map((name, index) => {
           const visual = CORPORATE_PRACTICE_VISUALS[index] || CORPORATE_PRACTICE_VISUALS[0];
           return (

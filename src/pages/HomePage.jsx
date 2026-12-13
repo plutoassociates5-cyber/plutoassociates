@@ -7,7 +7,7 @@ import { HeroSlideshow } from '../components/PublicHooks';
 import { getHomepage } from '../utils/contentStore';
 import { getPublishedArticles } from '../seo';
 import { getGuides } from '../content/propertyGuides';
-import { getServiceGroups } from '../services/store';
+import { getPublishedServices } from '../services/store';
 import hero1 from '../assets/hero-1.jpeg';
 import hero2 from '../assets/hero-2.jpeg';
 import hero3 from '../assets/hero-3.jpeg';
@@ -32,7 +32,7 @@ const FEATURES = [
   { icon: '🌐', title: 'Local Insight, Global Standards', desc: 'Deep command of Nepali law and institutions, matched with the sophistication expected of an international firm.' },
   { icon: '⚡', title: 'Responsive & Accessible', desc: 'Direct access to your counsel. When the matter is urgent, your lawyer is a phone call away.' },
   { icon: '🔒', title: 'Confidential & Trusted', desc: 'Absolute discretion on every engagement, so you can share freely and act with confidence.' },
-  { icon: '🗂️', title: 'Full-Service Firm', desc: 'Corporate, litigation, tax, energy, IP and more, comprehensive counsel under one roof.' },
+  { icon: '🗂️', title: 'Corporate Focus', desc: 'Incorporation, foreign investment, governance, transactions, contracts and tax, handled by one dedicated team.' },
 ];
 
 const TESTIMONIALS = [
@@ -50,7 +50,7 @@ const PROCESS = [
 
 export default function HomePage() {
   const hp = getHomepage();
-  const servicesGroups = getServiceGroups();
+  const corporateServices = getPublishedServices();
   const guides = getGuides();
   const allArticles = getPublishedArticles()
     .slice()
@@ -182,32 +182,52 @@ export default function HomePage() {
       </section>
 
       {hp.servicesSection?.visible !== false && (
-        <section className="py-16 lg:py-24">
+        <section className="py-16 lg:py-24 bg-white">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
-              <div>
-                <span className="text-[0.75rem] font-semibold tracking-[3px] uppercase text-gold mb-4 inline-block reveal-anim">What We Do</span>
-                <h2 className="font-serif text-[clamp(2rem,4vw,2.8rem)] text-navy leading-tight font-semibold reveal-anim">{hp.servicesSection.title}</h2>
-                <p className="text-base text-text-light max-w-[620px] leading-relaxed mt-3 reveal-anim">{hp.servicesSection.subtitle}</p>
-              </div>
-              <Link to="/services/" className="inline-flex items-center gap-2 text-sm font-semibold text-navy no-underline border-b-2 border-gold hover:gap-3 transition-all self-start md:self-auto reveal-anim">{hp.servicesSection.ctaLabel || 'View All Services'} →</Link>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {servicesGroups.map((g) => (
-                <Link
-                  key={g.id}
-                  to={'/services/#group-' + g.id}
-                  className="group bg-white border border-light-gray p-7 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:border-gold no-underline block reveal-anim"
-                >
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-xl bg-gold/10 text-2xl flex items-center justify-center">{g.icon}</div>
-                    <span className="text-xs text-text-light font-semibold uppercase tracking-[1px]">{g.count} services</span>
+            <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16 lg:items-start">
+              <div className="reveal-left-anim lg:sticky lg:top-28">
+                <div className="relative overflow-hidden bg-navy">
+                  <img
+                    src="/images/corporate-law-nepal.jpg"
+                    alt="Pluto Associates corporate legal team advising a client in Kathmandu"
+                    title="Corporate legal services in Nepal"
+                    loading="lazy"
+                    className="h-[340px] w-full object-cover opacity-90 sm:h-[420px] lg:h-[500px]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/25 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-7 sm:p-8">
+                    <span className="text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-gold">Corporate &amp; Business</span>
+                    <p className="mt-3 max-w-sm font-serif text-xl leading-snug text-white sm:text-2xl">One team for incorporation, governance, transactions, contracts and tax.</p>
                   </div>
-                  <h3 className="font-serif text-lg text-navy mb-2 group-hover:text-gold transition-colors">{g.name}</h3>
-                  <p className="text-sm text-text-body leading-relaxed">{g.intro}</p>
-                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-gold mt-4 group-hover:gap-3 transition-all">Explore <span>→</span></span>
-                </Link>
-              ))}
+                </div>
+              </div>
+
+              <div>
+                <div className="reveal-anim">
+                  <span className="text-[0.75rem] font-semibold tracking-[3px] uppercase text-gold mb-4 inline-block">What We Do</span>
+                  <h2 className="font-serif text-[clamp(2rem,4vw,2.8rem)] text-navy leading-tight font-semibold">{hp.servicesSection.title}</h2>
+                  <p className="text-base text-text-light max-w-[620px] leading-relaxed mt-3">{hp.servicesSection.subtitle}</p>
+                </div>
+
+                <div className="mt-8 grid border-t border-light-gray sm:grid-cols-2">
+                  {corporateServices.map((service, i) => (
+                    <Link
+                      key={service.id}
+                      to={'/services/' + service.slug + '/'}
+                      className="group flex items-start gap-3 border-b border-light-gray py-4 pr-4 no-underline"
+                    >
+                      <span className="pt-0.5 text-[0.6rem] font-semibold tracking-[0.18em] text-gold">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="flex-1 font-serif text-[0.95rem] leading-snug text-navy transition-colors duration-300 group-hover:text-gold">{service.name}</span>
+                      <span className="pt-0.5 text-sm text-gold transition-transform duration-300 group-hover:translate-x-1">→</span>
+                    </Link>
+                  ))}
+                </div>
+
+                <div className="mt-8 flex flex-wrap items-center gap-6">
+                  <Link to="/services/" className="inline-flex items-center gap-2 text-sm font-semibold text-navy no-underline border-b-2 border-gold pb-1 hover:gap-3 transition-all">{hp.servicesSection.ctaLabel || 'View All Corporate Services'} →</Link>
+                  <Link to="/contact/" className="inline-flex items-center gap-2 text-sm font-semibold text-gold no-underline transition-colors hover:text-navy">Discuss a matter →</Link>
+                </div>
+              </div>
             </div>
           </div>
         </section>

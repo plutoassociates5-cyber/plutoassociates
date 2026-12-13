@@ -488,9 +488,9 @@ const HOMEPAGE_SEED = {
   stats: [],
   servicesSection: {
     visible: true,
-    title: 'Our Services',
-    subtitle: 'A full suite of legal services across nine practice groups, one trusted team for every matter.',
-    ctaLabel: 'View All Services',
+    title: 'Corporate & Commercial Services',
+    subtitle: 'Focused corporate and commercial support for companies, investors and founders in Nepal.',
+    ctaLabel: 'View All Corporate Services',
   },
 };
 

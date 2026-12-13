@@ -321,7 +321,7 @@ function aggregateLinks(bin) {
   return {
     faq: bin.faqs.length ? { label: 'FAQs', href: '/faq/', count: bin.faqs.length } : null,
     practice: bin.areas.length ? { label: 'Practice Areas', href: '/practice-areas/', count: bin.areas.length } : null,
-    services: bin.services.length ? { label: 'Our Services', href: '/services/', count: bin.services.length } : null,
+    services: bin.services.length ? { label: 'Corporate Services', href: '/services/', count: bin.services.length } : null,
     publications: bin.articles.length ? { label: 'Publications', href: '/publications/', count: bin.articles.length } : null,
     team: bin.team.length ? { label: 'Our Team', href: '/teams/', count: bin.team.length } : null,
   };

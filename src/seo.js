@@ -162,11 +162,11 @@ export const ROUTES = {
     robots: 'index, follow',
   },
   '/services': {
-    title: 'Legal Services | Pluto Associates Nepal',
+    title: 'Corporate & Commercial Legal Services | Pluto Associates Nepal',
     description: clipDesc(
-      "Explore Pluto Associates' legal services across nine practice groups: corporate and business, commercial and civil, family, employment, intellectual property and technology, disputes, criminal law, NGO/INGO and international clients in Nepal."
+      "Explore Pluto Associates' corporate and commercial legal services in Nepal: company registration, foreign investment, governance, licensing, mergers, due diligence, contracts, shareholder agreements and tax compliance."
     ),
-    keywords: 'legal services Nepal, corporate law Nepal, family law Nepal, employment law Nepal, intellectual property Nepal, dispute resolution Nepal, NGO compliance Nepal, law firm Kathmandu',
+    keywords: 'corporate legal services Nepal, company registration Nepal, FDI Nepal, corporate compliance Nepal, business licensing Nepal, mergers acquisitions Nepal, legal due diligence Nepal, commercial contracts Nepal, shareholder agreements Nepal, tax compliance Nepal',
     canonical: '/services',
     ogType: 'website',
     robots: 'index, follow',
@@ -840,7 +840,7 @@ export function buildJsonLd(path) {
     return {
       '@context': 'https://schema.org',
       '@graph': [
-        webPageLd('Our Services', '/services', ROUTES['/services'].description),
+        webPageLd('Corporate Services', '/services', ROUTES['/services'].description),
         ...groups.map((g, gi) => ({
           '@type': 'ItemList',
           name: g.name,
@@ -867,7 +867,7 @@ export function buildJsonLd(path) {
     const graph = [
       breadcrumbLd([
         { name: 'Home', path: '/' },
-        { name: 'Our Services', path: '/services' },
+        { name: 'Corporate Services', path: '/services' },
         { name: service.name, path: `/services/${service.slug}` },
       ]),
       {
