@@ -4,13 +4,15 @@ import PublicFooter from '../components/PublicFooter';
 import { WhatsAppPopup } from '../components/PublicUtils';
 import { findArticleBySlug, getPublishedArticles } from '../seo';
 import { readingTime } from '../utils/storage';
+import { withArticleCta } from '../utils/articleCta';
 
 const CATEGORY_LABELS = {
   general: 'General', fdi: 'FDI & Investment', corporate: 'Corporate Law',
   labor: 'Labor & Employment', energy: 'Energy Law', tax: 'Taxation',
   ip: 'Intellectual Property', litigation: 'Litigation',
   family: 'Family Law', ngo: 'NGO / INGO', nrn: 'NRN & International',
-  property: 'Property & Real Estate', criminal: 'Criminal Law',
+  property: 'Property & Real Estate', realestate: 'Real Estate',
+  licensing: 'Licensing & Approvals', criminal: 'Criminal Law',
 };
 
 function getCategoryLabel(cat) {
@@ -65,6 +67,8 @@ export default function ArticlePage() {
   const relatedPool = related.length
     ? related
     : published.filter((a) => a.id !== article.id).slice(0, 3);
+
+  const articleContent = withArticleCta(article.content || '', getCategoryLabel(article.category));
 
   return (
     <div>
@@ -122,7 +126,7 @@ export default function ArticlePage() {
             <p className="font-serif text-xl text-navy leading-relaxed mb-8">{article.excerpt}</p>
           )}
 
-          <div className="article-content text-text-body leading-relaxed" dangerouslySetInnerHTML={{ __html: article.content || '' }} />
+          <div className="article-content text-text-body leading-relaxed" dangerouslySetInnerHTML={{ __html: articleContent }} />
 
           {article.tags && article.tags.length > 0 && (
             <div className="mt-10 pt-6 border-t border-light-gray">

@@ -25,7 +25,10 @@ export default function PracticeAreaDetailPage() {
   const faqCatIds = getAllFaqCategories()
     .filter((c) => (c.practiceAreas || []).includes(slug))
     .map((c) => c.id);
-  const areaFaqs = getPublishedFaqs().filter((f) => faqCatIds.includes(f.category));
+  const sortedAreaFaqs = getPublishedFaqs()
+    .filter((f) => faqCatIds.includes(f.category))
+    .sort((a, b) => Number(b.category === slug) - Number(a.category === slug));
+  const areaFaqs = area?.faqLimit ? sortedAreaFaqs.slice(0, area.faqLimit) : sortedAreaFaqs;
   const related = getPublishedArticles()
     .filter((a) => a.status === 'published' && a.category === area?.id)
     .slice(0, 3);
@@ -99,9 +102,20 @@ export default function PracticeAreaDetailPage() {
             {area.intro && area.intro.length > 0 && (
               <div className="space-y-6">
                 {area.intro.map((p, i) => (
-                  <p key={i} className="text-text-body leading-relaxed text-lg">{p}</p>
+                  <p key={i} className="text-text-body leading-relaxed text-lg" dangerouslySetInnerHTML={{ __html: p }} />
                 ))}
               </div>
+            )}
+
+            {area.reviewer && (
+              <p className="mt-5 text-sm text-text-light">
+                Reviewed by{' '}
+                <Link to={area.reviewer.href} className="text-navy underline underline-offset-2 hover:text-gold">
+                  {area.reviewer.name}
+                </Link>
+                , {area.reviewer.role}.
+                {area.lastReviewed ? ` Last reviewed ${area.lastReviewed}.` : ''}
+              </p>
             )}
 
             {area.quote && (
@@ -124,17 +138,38 @@ export default function PracticeAreaDetailPage() {
               </div>
             )}
 
+            {area.how && area.how.length > 0 && (
+              <div className="mt-10">
+                <h2 className="font-serif text-2xl text-navy mb-5">{area.howHeading || 'How We Help'}</h2>
+                <div className="space-y-7">
+                  {area.how.map((step, i) => (
+                    <div key={i} className="border-l-2 border-gold/60 pl-5">
+                      <h3 className="font-serif text-xl text-navy mb-2">{step.title}</h3>
+                      <div className="article-content" dangerouslySetInnerHTML={{ __html: step.body }} />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {area.sectors && (
               <div className="mt-10">
                 <h2 className="font-serif text-2xl text-navy mb-4">{area.sectorsHeading || 'Sectors We Cover'}</h2>
-                <p className="text-text-body leading-relaxed">{area.sectors}</p>
+                <div className="article-content" dangerouslySetInnerHTML={{ __html: area.sectors }} />
+              </div>
+            )}
+
+            {area.framework && (
+              <div className="mt-10">
+                <h2 className="font-serif text-2xl text-navy mb-4">{area.frameworkHeading || 'Legal Framework'}</h2>
+                <div className="article-content" dangerouslySetInnerHTML={{ __html: area.framework }} />
               </div>
             )}
 
             {area.why && (
               <div className="mt-10">
                 <h2 className="font-serif text-2xl text-navy mb-4">{area.whyHeading || 'Why Choose Pluto Associates?'}</h2>
-                <p className="text-text-body leading-relaxed">{area.why}</p>
+                <div className="article-content" dangerouslySetInnerHTML={{ __html: area.why }} />
               </div>
             )}
           </div>
@@ -265,12 +300,15 @@ export default function PracticeAreaDetailPage() {
 
       <section className="py-20 lg:py-24 text-center relative overflow-hidden bg-gradient-to-br from-teal to-navy">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-[clamp(1.8rem,3.5vw,2.6rem)] text-white font-semibold mb-4 reveal-anim">Need Legal Assistance?</h2>
-          <p className="text-white/70 text-base mb-8 max-w-2xl mx-auto reveal-anim">Our experienced team is ready to help you with {heading}.</p>
+          <h2 className="font-serif text-[clamp(1.8rem,3.5vw,2.6rem)] text-white font-semibold mb-4 reveal-anim">{area.ctaHeading || 'Need Legal Assistance?'}</h2>
+          <p className="text-white/70 text-base mb-8 max-w-2xl mx-auto reveal-anim">{area.ctaBody || `Our experienced team is ready to help you with ${heading}.`}</p>
           <div className="flex justify-center gap-4 flex-wrap relative z-10 reveal-anim">
             <Link to="/contact/" className="inline-flex items-center gap-3 px-8 py-3.5 bg-gold text-navy font-sans text-sm font-semibold border-2 border-gold cursor-pointer transition-all duration-300 hover:bg-navy hover:text-gold no-underline">Schedule a Consultation →</Link>
             <a href="tel:+977-9802356987" className="inline-flex items-center gap-3 px-8 py-3.5 bg-transparent text-white font-sans text-sm font-semibold border-2 border-white/30 cursor-pointer transition-all duration-300 hover:border-gold hover:text-gold no-underline">Call Us</a>
           </div>
+          {area.disclaimer && (
+            <p className="mt-8 text-xs text-white/55 leading-relaxed max-w-3xl mx-auto reveal-anim">{area.disclaimer}</p>
+          )}
         </div>
       </section>
 

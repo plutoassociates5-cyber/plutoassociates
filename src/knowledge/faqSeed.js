@@ -12,6 +12,7 @@ import { ipPropertySeed } from './seed/propertyIp.js';
 import { disputeSeed } from './seed/dispute.js';
 import { otherSeed } from './seed/other.js';
 import { serviceSeed } from './seed/service.js';
+import { fdiSeed } from './seed/fdi.js';
 
 function slugId(question) {
   return ('fq-' + String(question)
@@ -47,6 +48,7 @@ export const FAQ_SEED = withIds([
   ...disputeSeed,
   ...otherSeed,
   ...serviceSeed,
+  ...fdiSeed,
 ], 1).sort((a, b) => a.order - b.order);
 
 export default FAQ_SEED;

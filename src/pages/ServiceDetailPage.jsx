@@ -68,7 +68,7 @@ export default function ServiceDetailPage() {
               {group?.icon} {group?.name}
             </span>
           </div>
-          <h1 className="font-serif text-[clamp(2rem,4.5vw,3.2rem)] text-white font-bold mb-3">{service.name}</h1>
+          <h1 className="font-serif text-[clamp(2rem,4.5vw,3.2rem)] text-white font-bold mb-3">{service.h1 || service.name}</h1>
           <p className="text-white/80 max-w-2xl text-sm leading-relaxed">{service.shortDescription}</p>
           <div className="flex flex-wrap gap-4 mt-7">
             <a href="#consult" className="inline-flex items-center gap-2 px-6 py-3 bg-gold text-navy font-sans text-sm font-semibold no-underline hover:bg-white transition-colors duration-300">
@@ -90,7 +90,7 @@ export default function ServiceDetailPage() {
                 <span className="w-9 h-9 rounded-lg bg-gold/10 flex items-center justify-center text-base shrink-0">📋</span>
                 Overview
               </h2>
-              <div className="prose prose-navy max-w-none text-text-body text-sm leading-relaxed"
+              <div className="article-content"
                 dangerouslySetInnerHTML={{ __html: service.content }} />
               {(service.tags || []).length > 0 && (
                 <div className="flex flex-wrap gap-2 mt-6 pt-5 border-t border-light-gray">
@@ -106,7 +106,7 @@ export default function ServiceDetailPage() {
               <div className="bg-navy text-white rounded-2xl p-7 sm:p-9 mb-8">
                 <h2 className="font-serif text-white text-xl mb-5 flex items-center gap-2.5">
                   <span className="w-9 h-9 rounded-lg bg-gold/15 flex items-center justify-center text-base shrink-0">🌟</span>
-                  Why Pluto for this service
+                  {service.whyHeading || 'Why choose Pluto Associates'}
                 </h2>
                 <ul className="grid sm:grid-cols-2 gap-4 list-none m-0 p-0">
                   {(service.why || []).map((item, i) => (
@@ -124,7 +124,7 @@ export default function ServiceDetailPage() {
               <div className="bg-white border border-light-gray rounded-2xl p-7 sm:p-9 mb-8">
                 <h2 className="font-serif text-navy text-xl mb-6 flex items-center gap-2.5">
                   <span className="w-9 h-9 rounded-lg bg-gold/10 flex items-center justify-center text-base shrink-0">🛠️</span>
-                  How we work
+                  {service.processHeading || 'How we work'}
                 </h2>
                 <ol className="grid gap-4 sm:grid-cols-2 list-none m-0 p-0">
                   {(service.process || []).map((step, i) => (
@@ -142,9 +142,10 @@ export default function ServiceDetailPage() {
               <div className="bg-white border border-light-gray rounded-2xl p-7 sm:p-9 mb-8">
                 <h2 className="font-serif text-navy text-xl mb-4 flex items-center gap-2.5">
                   <span className="w-9 h-9 rounded-lg bg-gold/10 flex items-center justify-center text-base shrink-0">📄</span>
-                  Documents & information
+                  {service.documentsHeading || 'Documents & information'}
                 </h2>
-                <p className="text-sm text-text-body leading-relaxed">{service.documents}</p>
+                <div className="article-content"
+                  dangerouslySetInnerHTML={{ __html: service.documents }} />
               </div>
             )}
 
@@ -178,7 +179,7 @@ export default function ServiceDetailPage() {
               <div className="bg-white border border-light-gray rounded-2xl p-7 sm:p-9 mb-8">
                 <h2 className="font-serif text-navy text-xl mb-5 flex items-center gap-2.5">
                   <span className="w-9 h-9 rounded-lg bg-gold/10 flex items-center justify-center text-base shrink-0">💬</span>
-                  Common questions
+                  {service.faqsHeading || 'Common questions'}
                 </h2>
                 <div className="flex flex-col gap-3">
                   {faqs.map((f, i) => {
@@ -204,6 +205,14 @@ export default function ServiceDetailPage() {
                     );
                   })}
                 </div>
+              </div>
+            )}
+
+            {/* Closing CTA / disclaimer */}
+            {service.closing && (
+              <div className="bg-white border border-light-gray rounded-2xl p-7 sm:p-9 mb-8">
+                <div className="article-content"
+                  dangerouslySetInnerHTML={{ __html: service.closing }} />
               </div>
             )}
 

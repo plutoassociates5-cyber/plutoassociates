@@ -233,7 +233,7 @@ const CATEGORY_LABELS = {
   ip: 'Intellectual Property',
   labor: 'Employment Law',
   family: 'Family Law',
-  ngo: 'NGO & Non-Profit',
+  ngo: 'NGO / INGO',
   nrn: 'NRN Investment',
   property: 'Property Law',
   realestate: 'Real Estate',

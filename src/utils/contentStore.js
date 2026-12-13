@@ -103,29 +103,98 @@ function makeCollection(key, seed = []) {
 const PRACTICE_AREAS_SEED = [
   {
     id: 'fdi', img: paFdi, icon: '🌐', title: 'Foreign Direct Investment (FDI)',
-    desc: 'Specialised guidance for foreign investors entering Nepal, from sector eligibility and FITTA compliance to joint ventures and structuring. We walk you through approvals with the Department of Industry and Investment Board Nepal so your entry is transparent, compliant, and ready for the market.',
-    highlights: ['Sector eligibility & entry strategy', 'FITTA & regulatory approvals', 'Joint ventures & investment structuring', 'Investment Board Nepal liaison'],
-    heading: 'Comprehensive FDI Advisory for Nepal',
+    heading: 'FDI Lawyer in Nepal: Foreign Investment & FITTA Legal Advice',
+    seoTitle: 'FDI Lawyer in Nepal | Foreign Investment & FITTA Lawyers',
+    seoDescription: 'Pluto Associates advises foreign investors on FDI approval, FITTA compliance, company setup, joint ventures, capital injection and repatriation in Nepal.',
+    keywords: 'FDI lawyer Nepal, foreign investment law firm Nepal, FITTA lawyer Nepal, foreign direct investment Nepal, FDI approval Nepal, foreign investment lawyer Kathmandu',
+    desc: 'Pluto Associates is a Nepal law firm for foreign investors. We advise on FDI approval, FITTA compliance, company registration, joint ventures, capital injection and profit repatriation, from the first eligibility check through post-investment compliance.',
+    highlights: ['Sector eligibility & entry strategy', 'FITTA & regulatory approvals', 'Joint ventures & investment structuring', 'Capital recording & repatriation'],
     intro: [
-      'Nepal has become an increasingly attractive destination for foreign investors, particularly following the enactment of the Foreign Investment and Technology Transfer Act (FITTA) 2019. The Act has streamlined FDI procedures and opened new sectors to foreign participation, creating significant opportunities for international businesses.',
-      'At Pluto Associates, our FDI practice provides comprehensive, end-to-end advisory services that guide investors through every stage of the investment lifecycle. From initial feasibility assessment and sector eligibility analysis to Department of Industry (DOI) approval, company registration with the Office of Company Registrar (OCR), PAN/VAT registration, and sector-specific licensing, we handle the entire regulatory process.'
+      `Nepal regulates foreign investment through the Foreign Investment and Technology Transfer Act (FITTA) 2019 and the Foreign Investment and Technology Transfer Regulations (FITTR) 2021. The framework works on a negative-list basis: most activities are open to foreign investors, subject to sector caps, minimum-investment rules and approval conditions. The practical challenge is not finding the law. It is sequencing the approval, incorporation, capital injection and tax steps so the investment is valid from the first rupee.`,
+      `Pluto Associates advises foreign investors, multinational groups, joint-venture partners and non-resident Nepalis on entering and operating in Nepal. We combine regulatory work with commercial drafting, so the structure you approve is the structure you can actually run. If you need the filing team rather than background, start with our <a href="/services/foreign-direct-investment-fdi/">FDI approval and company-registration services</a>. For the statutory sequence, read our <a href="/publications/fdi-registration-process-in-nepal/">FDI registration guide</a> and <a href="/publications/minimum-foreign-investment-nepal/">minimum investment guide</a>.`
     ],
-    quote: 'The minimum foreign investment threshold in Nepal is NPR 20 million (approximately USD 150,000). Our team helps investors structure their investment optimally.',
-    servicesHeading: 'Our FDI Services',
+    reviewer: { name: 'Adv. Sudeep Nepal', role: 'Founder & Senior Partner', href: '/teams/' },
+    lastReviewed: 'October 2026',
+    servicesHeading: 'Foreign Investment Legal Services in Nepal',
     services: [
-      'FDI feasibility assessment and sector-specific eligibility analysis',
-      'Department of Industry (DOI) approval and registration',
-      'Company incorporation with the Office of Company Registrar (OCR)',
-      'Investment structuring: equity, debt, JV, or branch office options',
-      'FITTA compliance and technology transfer agreement drafting',
-      'Repatriation of profits, dividends, and capital advisory',
-      'Post-investment compliance monitoring and annual filings',
-      'Exit strategy planning and regulatory wind-down procedures'
+      'FDI eligibility and negative-list review',
+      'Entry-route advice: subsidiary, branch, liaison office or joint venture',
+      'Department of Industry (DOI) FDI approval',
+      'Investment Board Nepal (IBN) approval for larger projects',
+      'Company incorporation at the Office of the Company Registrar',
+      'Joint-venture and shareholder agreements',
+      'Technology-transfer and licensing agreements',
+      'Capital-injection planning and Nepal Rastra Bank recording',
+      'PAN, VAT and local registration coordination',
+      'Sector-specific licensing and regulatory approvals',
+      'Foreign-employee work permits and immigration compliance',
+      'Profit, dividend and capital repatriation',
+      'Post-investment FITTA compliance and annual filings',
+      'Exit planning, share transfers and wind-down'
     ],
-    sectorsHeading: 'Sectors We Cover',
-    sectors: 'We advise foreign investors across diverse sectors including energy and hydropower, manufacturing, IT and software development, tourism and hospitality, agriculture and food processing, healthcare and pharmaceuticals, education, and financial services.',
+    howHeading: 'How We Help Foreign Investors',
+    how: [
+      {
+        title: 'Entry strategy and sector eligibility',
+        body: `<p>We start with the activity, not the paperwork. We check the FITTA negative list, foreign-equity caps and any sector regulator's requirements, then compare subsidiary, branch, liaison office and joint-venture routes. This prevents a structure that cannot be approved, or one that is approved but cannot be operated as planned. For the filing sequence, see our <a href="/publications/automatic-route-of-fdi-in-nepal/">automatic-route guide</a> and our <a href="/publications/establishing-an-industry-in-nepal-as-a-foreigner/">guide to establishing an industry in Nepal</a>.</p>`,
+      },
+      {
+        title: 'FDI approval and company registration',
+        body: `<p>We prepare and file the DOI or IBN application, then incorporate at the Office of the Company Registrar once approval issues. We coordinate PAN and VAT registration, ward registration and sector licences so the company can trade, open a bank account and record the investment with Nepal Rastra Bank. The <a href="/publications/company-registration-in-nepal-costs-documents-timeline/">company registration guide</a> explains the incorporation documents and timeline.</p>`,
+      },
+      {
+        title: 'Investment structuring and joint ventures',
+        body: `<p>We draft shareholders' agreements, share subscriptions, technology-transfer terms and governance provisions that match the approved investment. For joint ventures, we address board control, reserved matters, deadlock, transfer restrictions and exit. If you are weighing a local entity against a branch or liaison office, see our <a href="/publications/branch-vs-liaison-office-registration-in-nepal/">comparison of branch, liaison and subsidiary structures</a>.</p>`,
+      },
+      {
+        title: 'Capital injection, NRB recording and repatriation',
+        body: `<p>We plan the remittance schedule, the evidence trail and the Nepal Rastra Bank recording, then handle dividend, royalty and share-sale repatriation with the required tax clearance. The original investment must be approved and recorded correctly, or later remittances become difficult to support. Our <a href="/publications/repatriating-profits-from-nepal/">repatriation guide</a> sets out the documents and approvals.</p>`,
+      },
+      {
+        title: 'Post-investment compliance and exits',
+        body: `<p>We monitor approval conditions, annual filings, changes in shareholding and sector compliance, and advise on share transfers, mergers and wind-down. For foreign staff, we also coordinate <a href="/publications/work-permits-for-foreign-employees-in-nepal/">work permits and immigration compliance</a>. If a transaction or exit is planned, we review the investment history before the file is presented to the regulator.</p>`,
+      },
+    ],
+    sectorsHeading: 'Sectors We Advise',
+    sectors: `<p>We advise across the sectors where foreign investment is most active in Nepal:</p>
+<ul>
+<li>Energy, hydropower, solar and storage</li>
+<li>Manufacturing and industrial production</li>
+<li>Information technology, software and digital services</li>
+<li>Tourism, hotels and hospitality</li>
+<li>Healthcare, pharmaceuticals and diagnostics</li>
+<li>Education and training</li>
+<li>Agriculture, food processing and agritech</li>
+<li>Infrastructure, construction and project development</li>
+<li>Financial services, where foreign-equity caps apply</li>
+</ul>
+<p>Sector eligibility is not static. The negative list and equity caps are amended, and some activities need a separate licence from a sector regulator. We confirm the position for your exact activity before you commit capital. For the current list and approval routes, see our <a href="/publications/automatic-route-of-fdi-in-nepal/">automatic-route guide</a> and <a href="/publications/establishing-an-industry-in-nepal-as-a-foreigner/">guide to establishing an industry in Nepal</a>.</p>`,
+    frameworkHeading: "Nepal's FDI Legal Framework",
+    framework: `<p>Foreign investment in Nepal is governed principally by FITTA 2019 and FITTR 2021, alongside the Companies Act 2063, the Industrial Enterprises Act 2020, the Foreign Exchange Regulation Act and Nepal Rastra Bank directives. FITTA sets the approval route, investor protections and repatriation framework. The Companies Act governs incorporation and governance. The Industrial Enterprises Act classifies industries and incentives. Nepal Rastra Bank controls foreign exchange and capital recording.</p>
+<h3>Key issues we assess</h3>
+<ul>
+<li><strong>Negative list and equity caps.</strong> Some activities are prohibited, some are restricted to a maximum foreign shareholding, and some need a local partner or a separate sector licence.</li>
+<li><strong>Minimum investment.</strong> The general threshold applies per foreign investor and can differ by sector. A joint venture with several foreign shareholders must satisfy it for each investor.</li>
+<li><strong>Approval route.</strong> Most qualifying applications use the automatic route at the Department of Industry. Larger projects, share acquisitions and conditional sectors follow the standard route, and projects above the statutory threshold go to Investment Board Nepal.</li>
+<li><strong>Capital injection and recording.</strong> Capital must enter through banking channels and be recorded with Nepal Rastra Bank. The approval amount, the remittance and the recording should match.</li>
+<li><strong>Repatriation and tax.</strong> Dividends, profits, sale proceeds and approved royalties can be repatriated after tax clearance and Nepal Rastra Bank procedures.</li>
+<li><strong>Approval conditions.</strong> The approval letter can impose reporting, shareholding, employment or sector conditions that continue after incorporation.</li>
+</ul>
+<p><strong>Minimum investment, current position.</strong> As of October 2026, the general minimum foreign investment under FITTA is NPR 20 million per foreign investor, with sector-specific exceptions such as information technology and digital services. The threshold, negative list and caps are amended from time to time, so confirm the current position before committing capital. Our <a href="/publications/minimum-foreign-investment-nepal/">minimum investment guide</a> explains the present rules.</p>
+<p>This page was last reviewed in October 2026.</p>`,
     whyHeading: 'Why Choose Pluto Associates?',
-    why: 'Our combination of deep regulatory knowledge and a practical, business-oriented approach sets us apart. Senior Partner Sudeep Nepal brings 30+ years of experience working with foreign investors, while our associates provide dedicated, day-to-day support.'
+    why: `<ul>
+<li><strong>Regulatory depth.</strong> We work with FITTA, FITTR, the Companies Act, the Industrial Enterprises Act and Nepal Rastra Bank rules as a single sequence, not isolated filings.</li>
+<li><strong>Commercial drafting.</strong> The shareholders' agreement, technology-transfer terms and governance documents are prepared to match the approved investment and the way the business will actually be run.</li>
+<li><strong>One team from approval to repatriation.</strong> We stay involved through incorporation, capital recording, tax registration, compliance and exit, so the file does not fragment between advisers.</li>
+<li><strong>Clear scope and timeline.</strong> We tell you what the route requires, what documents are needed, what the likely timeline is and what the fee covers before work begins.</li>
+<li><strong>Senior attention.</strong> The practice is led by a founder with decades of experience, supported by associates who manage the day-to-day filing and drafting.</li>
+</ul>
+<p>Our FDI practice is led by <a href="/teams/">Adv. Sudeep Nepal</a>, Founder and Senior Partner, who has advised foreign investors and multinational clients on Nepal entry, corporate structuring and regulatory matters for more than 30 years. He is supported by associates who manage the day-to-day filing, drafting and compliance work.</p>`,
+    faqLimit: 6,
+    ctaHeading: 'Speak to an FDI Lawyer in Nepal',
+    ctaBody: 'Tell us what you plan to do in Nepal, the sector, the proposed shareholding and the amount you intend to invest. We will explain the approval route, the documents, the likely timeline and the fee before you commit.',
+    disclaimer: 'This page provides general information about foreign direct investment in Nepal and does not constitute legal advice. FDI eligibility, sector restrictions, approval requirements and timelines depend on the specific facts and current law. Please obtain advice for your proposed investment.'
   },
   {
     id: 'corporate', img: paCorporate, icon: '🏢', title: 'Corporate & Commercial Law',

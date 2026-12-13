@@ -1,4 +1,4 @@
-# Cloudflare Pages redirects — Pluto Associates SPA
+# Cloudflare Pages redirects - Pluto Associates SPA
 # Each public route is prerendered to dist/<route>/index.html, so deep links
 # resolve to real HTML without rewrites. Only dynamic/admin + legacy .html URLs need rules.
 
@@ -11,3 +11,18 @@
 /team.html           /teams/          301
 /publications.html   /publications/   301
 /contact.html        /contact/        301
+
+# Consolidated duplicate and thin publications. Each pair lists the slashless
+# and trailing-slash forms so the redirect fires whichever URL is requested.
+/publications/establishing-an-ngo-in-nepal-registration-objectives-complia   /publications/how-to-register-an-ngo-in-nepal/ 301
+/publications/establishing-an-ngo-in-nepal-registration-objectives-complia/  /publications/how-to-register-an-ngo-in-nepal/ 301
+/publications/how-to-register-a-travel-or-trekking-agency-in-nepal-capital   /publications/travel-tours-trekking-agency-registration-in-nepal/ 301
+/publications/how-to-register-a-travel-or-trekking-agency-in-nepal-capital/  /publications/travel-tours-trekking-agency-registration-in-nepal/ 301
+/publications/nrn-visa-and-business-visa-in-nepal-process-documents-fees-t   /publications/business-visa-nepal-for-foreign-investors/ 301
+/publications/nrn-visa-and-business-visa-in-nepal-process-documents-fees-t/  /publications/business-visa-nepal-for-foreign-investors/ 301
+/publications/establishing-an-ingo-in-nepal-affiliation-registration-appro   /services/ingo-compliance/ 301
+/publications/establishing-an-ingo-in-nepal-affiliation-registration-appro/  /services/ingo-compliance/ 301
+/publications/establishing-a-hospital-in-nepal-registration-licensing-appr   /practice-areas/licensing/ 301
+/publications/establishing-a-hospital-in-nepal-registration-licensing-appr/  /practice-areas/licensing/ 301
+/publications/establishing-a-montessori-in-nepal-licensing-registration-co   /practice-areas/licensing/ 301
+/publications/establishing-a-montessori-in-nepal-licensing-registration-co/  /practice-areas/licensing/ 301

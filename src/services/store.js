@@ -13,6 +13,7 @@
  */
 import { localAdapter } from './adapters/local.js';
 import { SERVICE_GROUPS, SERVICE_CATALOG, getGroupById } from './taxonomy.js';
+import { SERVICE_OVERRIDES } from './serviceOverrides.js';
 
 let adapter = localAdapter;
 
@@ -125,10 +126,12 @@ function buildSeed() {
     const multi = number.get(name) > 1;
     const labelName = multi ? `${name} — ${getGroupById(group)?.name}` : name;
     const catName = CATEGORY_NAMES[category] || CATEGORY_NAMES[group] || group;
+    const slug = slugify(labelName);
+    const override = SERVICE_OVERRIDES[slug] || {};
     return {
-      id: slugify(labelName),
+      id: slug,
       name: labelName,
-      slug: slugify(labelName),
+      slug,
       category,
       group,
       icon: getGroupById(group)?.icon || '⚖️',
@@ -164,6 +167,7 @@ function buildSeed() {
       schemaJson: '',
       author: 'Adv. Sudeep Nepal',
       updatedAt: new Date().toISOString().split('T')[0],
+      ...override,
     };
   });
 }
