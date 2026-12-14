@@ -429,7 +429,7 @@ const PRACTICE_AREAS_SEED = [
 const LAWYERS_SEED = [
   { id: 'nikesh', img: teamNikesh, name: 'Nikesh Nepal', designation: 'Legal Associate', bio: 'Civil Law, Corporate Law, Contract Drafting', email: 'nikesh@plutoassociates.com', phone: '', linkedin: '', focus: 'Corporate Law, Contract Drafting', featured: true },
   { id: 'sujan', img: teamSujan, name: 'Sujan Subedi', designation: 'Legal Associate', bio: 'Corporate Law, Litigation, Compliance', email: 'sujan@plutoassociates.com', phone: '', linkedin: '', focus: 'Corporate Law, Litigation, Compliance', featured: false },
-  { id: 'neehal', img: teamNeehal, name: 'Neehal Pokharel', designation: 'Legal Associate', bio: 'Corporate Law, Litigation, Compliance', email: 'neehal@plutoassociates.com', phone: '', linkedin: '', focus: 'Corporate Law, Litigation, Compliance', featured: false },
+  { id: 'neehal', img: teamNeehal, name: 'Neehal Pokharel', designation: 'Legal Associate', bio: 'Corporate Law, Litigation, Compliance', email: 'neehal@plutoassociates.com', phone: '', linkedin: '', focus: 'Corporate Law, Litigation, Compliance', featured: false, hidden: true },
   {
     id: 'sudeep',
     img: teamSudeep,
@@ -636,7 +636,10 @@ export const collections = {
 export function getPracticeAreas() { return collections.practiceAreas.get(); }
 export function savePracticeAreas(list) { collections.practiceAreas.set(list); }
 
-export function getLawyers() { return collections.lawyers.get(); }
+export function getLawyers() {
+  const hiddenIds = new Set(LAWYERS_SEED.filter((l) => l.hidden).map((l) => l.id));
+  return collections.lawyers.get().filter((l) => !l.hidden && !hiddenIds.has(l.id));
+}
 export function saveLawyers(list) { collections.lawyers.set(list); }
 
 export function getCategories() { return collections.categories.get(); }

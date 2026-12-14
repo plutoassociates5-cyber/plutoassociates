@@ -554,6 +554,7 @@ const PERSONAS = [
     email: '',
     description: 'Legal Associate at Pluto Associates, advising on litigation and dispute resolution.',
     knowsAbout: ['Litigation', 'Dispute Resolution', 'Civil Procedure'],
+    hidden: true,
   },
 ];
 
@@ -655,7 +656,7 @@ export function buildJsonLd(path) {
       '@context': 'https://schema.org',
       '@graph': [
         webPageLd('Our Team', '/teams', ROUTES['/teams'].description),
-        ...PERSONAS.map((p) => ({
+        ...PERSONAS.filter((p) => !p.hidden).map((p) => ({
           '@type': 'Person',
           name: p.name,
           jobTitle: p.jobTitle,
