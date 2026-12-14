@@ -4,13 +4,23 @@ export function WhatsAppPopup() {
   const [showBanner, setShowBanner] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
+    const mq = window.matchMedia('(min-width: 640px)');
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    if (!isDesktop) return undefined;
     const timer = setTimeout(() => {
       if (!dismissed) setShowBanner(true);
     }, 5000);
     return () => clearTimeout(timer);
-  }, [dismissed]);
+  }, [dismissed, isDesktop]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 400);
@@ -23,7 +33,9 @@ export function WhatsAppPopup() {
     setDismissed(true);
   };
 
-  const showFloat = scrolled && !showBanner;
+  // Desktop: small button after scrolling (unless banner is open).
+  // Mobile: never show the wide banner (it covers content); show the compact button instead.
+  const showFloat = isDesktop ? scrolled && !showBanner : true;
 
   return (
     <>

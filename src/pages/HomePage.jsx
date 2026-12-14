@@ -4,7 +4,7 @@ import PublicNavbar from '../components/PublicNavbar';
 import PublicFooter from '../components/PublicFooter';
 import { WhatsAppPopup } from '../components/PublicUtils';
 import { HeroSlideshow } from '../components/PublicHooks';
-import { getHomepage } from '../utils/contentStore';
+import { getHomepage, getLawyers } from '../utils/contentStore';
 import { getPublishedArticles } from '../seo';
 import { getGuides } from '../content/propertyGuides';
 import { getPublishedServices } from '../services/store';
@@ -52,6 +52,9 @@ const PROCESS = [
 export default function HomePage() {
   const hp = getHomepage();
   const corporateServices = orderCorporateServices(getPublishedServices());
+  const lawyers = getLawyers()
+    .slice()
+    .sort((a, b) => (a.id === 'sudeep' ? -1 : 0) - (b.id === 'sudeep' ? -1 : 0));
   const guides = getGuides();
   const allArticles = getPublishedArticles()
     .slice()
@@ -249,6 +252,39 @@ export default function HomePage() {
                 <p className="text-sm text-text-body leading-relaxed">{f.desc}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 lg:py-24 bg-white">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <span className="text-[0.75rem] font-semibold tracking-[3px] uppercase text-gold mb-4 inline-block reveal-anim">Our Lawyers</span>
+            <h2 className="font-serif text-[clamp(2rem,4vw,2.8rem)] text-navy leading-tight mb-4 font-semibold reveal-anim">Meet the People Behind Your Matter</h2>
+            <p className="text-base text-text-light leading-relaxed reveal-anim">Legal clients hire people, not logos. Work directly with experienced Nepali counsel in corporate, foreign investment, property and disputes.</p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {lawyers.slice(0, 4).map((l) => (
+              <div key={l.id} className="group bg-white border border-light-gray overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:border-gold reveal-anim">
+                <div className="aspect-[4/5] overflow-hidden bg-off-white">
+                  <img
+                    src={l.img}
+                    alt={`${l.name}, ${l.designation} at Pluto Associates`}
+                    title={`${l.name} — ${l.designation}`}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="p-5">
+                  <div className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-gold mb-2">{l.designation}</div>
+                  <h3 className="font-serif text-lg text-navy mb-2 leading-snug">{l.name}</h3>
+                  <p className="text-sm text-text-body leading-relaxed">{l.focus || l.bio}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <Link to="/teams/" className="inline-flex items-center gap-2 text-sm font-semibold text-navy no-underline border-b-2 border-gold pb-1 transition-all hover:gap-3 hover:text-gold">Meet the full team →</Link>
           </div>
         </div>
       </section>

@@ -480,7 +480,7 @@ const FAQS_SEED = FAQ_SEED;
 const HOMEPAGE_SEED = {
   hero: {
     badge: 'Est. 2003 · Nepal Bar Association Registered',
-    headline: 'Where Legal Excellence Meets Client Trust',
+    headline: 'Corporate, FDI & Property Lawyers in Kathmandu, Nepal',
     subheadline: "Pluto Associates delivers strategic, results-driven legal counsel across Nepal, combining deep regulatory insight with unwavering commitment to our clients' success.",
     ctaPrimary: 'Schedule a Consultation',
     ctaSecondary: 'Explore Our Services',

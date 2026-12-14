@@ -84,7 +84,7 @@ const DEFAULT_DESC = identity().description;
 
 export const ROUTES = {
   '/': {
-    title: 'Pluto Associates | Advocates and Legal Consultants | Nepal',
+    title: 'Corporate & FDI Law Firm in Kathmandu, Nepal | Pluto Associates',
     description: DEFAULT_DESC,
     keywords: 'law firm Nepal, advocates Nepal, legal consultants Kathmandu, corporate lawyer Nepal, FDI Nepal legal, litigation lawyer Nepal, intellectual property Nepal',
     canonical: '/',
