@@ -27,6 +27,12 @@
 /publications/establishing-a-montessori-in-nepal-licensing-registration-co   /practice-areas/licensing/ 301
 /publications/establishing-a-montessori-in-nepal-licensing-registration-co/  /practice-areas/licensing/ 301
 
+# Merged duplicate how-to guides into their definitive pillar article.
+/publications/how-foreign-investors-can-set-up-a-company-in-nepal   /publications/fdi-registration-process-in-nepal/ 301
+/publications/how-foreign-investors-can-set-up-a-company-in-nepal/  /publications/fdi-registration-process-in-nepal/ 301
+/publications/business-approvals-every-company-in-nepal-should-track   /publications/obtaining-business-licences-and-approvals-in-nepal/ 301
+/publications/business-approvals-every-company-in-nepal-should-track/  /publications/obtaining-business-licences-and-approvals-in-nepal/ 301
+
 # The public service catalogue focuses on corporate and business services.
 # Retired service URLs point to the closest practice-area overview. Each pair
 # lists the slashless and trailing-slash forms.
