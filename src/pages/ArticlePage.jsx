@@ -94,7 +94,7 @@ export default function ArticlePage() {
               {article.authorInitials || 'SN'}
             </span>
             <div className="text-sm">
-              <div className="text-white/90 font-medium">{article.authorName}</div>
+              <Link to="/teams/" className="text-white/90 font-medium no-underline hover:text-gold">{article.authorName}</Link>
               <div className="text-white/50 text-xs">
                 {formatDate(article.date)}
                 {article.modifiedAt && formatDate(article.modifiedAt) !== formatDate(article.date)
@@ -164,7 +164,7 @@ export default function ArticlePage() {
             </span>
             <div>
               <div className="text-xs text-text-light uppercase tracking-[1px] mb-0.5">Written by</div>
-              <div className="font-serif text-navy text-lg">{article.authorName}</div>
+              <Link to="/teams/" className="font-serif text-navy text-lg no-underline hover:text-gold">{article.authorName}</Link>
             </div>
           </div>
         </div>

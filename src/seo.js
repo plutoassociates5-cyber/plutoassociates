@@ -122,7 +122,7 @@ export const ROUTES = {
     robots: 'index, follow',
   },
   '/publications': {
-    title: 'Publications | Legal Insights | Pluto Associates',
+    title: 'Nepal Legal Guides, FDI & Corporate Law Articles | Pluto Associates',
     description: clipDesc(
       "Read legal updates, articles and insights from Pluto Associates on Nepal's evolving corporate, FDI, litigation and regulatory landscape."
     ),
