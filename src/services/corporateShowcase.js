@@ -137,58 +137,85 @@ export function groupCorporateServicesByPhase(services) {
 }
 
 /**
- * Visuals for the corporate practice-area list, indexed to the published
- * order of the Corporate & Commercial services. Kept separate from the
- * services taxonomy because the practice-area list uses its own editorial
- * wording.
+ * Visuals for the corporate practice-area list, keyed to the exact service
+ * names used on the Corporate & Commercial practice page. Keying by name (not
+ * array position) guarantees each picture and link matches the service label,
+ * even if the list order or wording changes.
  */
-export const CORPORATE_PRACTICE_VISUALS = [
-  {
+export const CORPORATE_PRACTICE_VISUALS = {
+  'Company registration, formation and capital structuring': {
     to: '/services/company-registration-incorporation/',
     image: '/images/corporate-formation-nepal.jpg',
     kicker: 'Formation',
     blurb: 'Incorporate, structure capital and complete the post-registration registrations.',
   },
-  {
+  'Corporate governance, board and shareholder support': {
     to: '/services/corporate-compliance-governance/',
     image: '/images/corporate-governance-boardroom.jpg',
     kicker: 'Governance',
     blurb: 'Board process, shareholder support and a clean statutory record.',
   },
-  {
+  'Mergers, amalgamations and acquisitions': {
     to: '/services/mergers-acquisitions-restructuring/',
     image: '/images/mergers-acquisitions-handshake.jpg',
     kicker: 'M&A',
     blurb: 'Mergers, amalgamations and acquisitions, from term sheet to closing.',
   },
-  {
+  'Legal and financial due diligence': {
     to: '/services/legal-due-diligence/',
     image: '/images/legal-due-diligence-review.jpg',
     kicker: 'Due diligence',
     blurb: 'Legal and financial checks before you sign or invest.',
   },
-  {
+  'Commercial and technology contract drafting and negotiation': {
     to: '/services/commercial-contracts-agreements/',
     image: '/images/commercial-contracts-signing.jpg',
     kicker: 'Contracts',
     blurb: 'Commercial and technology agreements negotiated for enforceability.',
   },
-  {
+  "Shareholders' and joint-venture agreements": {
     to: '/services/shareholder-founders-agreements/',
     image: '/images/founders-agreement-meeting.jpg',
     kicker: 'Founders',
     blurb: "Founders' and joint-venture terms that hold under pressure.",
   },
-  {
+  'Annual filings and record-keeping under the Companies Act': {
     to: '/services/corporate-compliance-governance/',
     image: '/images/tax-vat-documents.jpg',
     kicker: 'Filings',
     blurb: 'Annual returns, registers and Companies Act record-keeping.',
   },
-  {
+  'Corporate restructuring and shareholding advisory': {
     to: '/services/mergers-acquisitions-restructuring/',
     image: '/images/corporate-law-team-meeting.jpg',
     kicker: 'Restructuring',
     blurb: 'Shareholding changes, group reorganisation and exit planning.',
   },
+};
+
+const PRACTICE_VISUAL_FALLBACK = Object.values(CORPORATE_PRACTICE_VISUALS);
+
+const PRACTICE_VISUAL_KEYWORDS = [
+  [/due diligence/i, 'Legal and financial due diligence'],
+  [/merger|amalgamat|acquisition/i, 'Mergers, amalgamations and acquisitions'],
+  [/restructur|shareholding advisory/i, 'Corporate restructuring and shareholding advisory'],
+  [/annual filing|record-keeping|filings under/i, 'Annual filings and record-keeping under the Companies Act'],
+  [/shareholder|joint-venture|founders/i, "Shareholders' and joint-venture agreements"],
+  [/contract|drafting|negotiation/i, 'Commercial and technology contract drafting and negotiation'],
+  [/governance|board/i, 'Corporate governance, board and shareholder support'],
+  [/regist|incorporat|formation|capital/i, 'Company registration, formation and capital structuring'],
 ];
+
+/**
+ * Resolve the picture/link for a practice-area service by its name.
+ * Exact-name match first, then a semantic keyword match, then a positional
+ * fallback so a card is never left without a visual.
+ */
+export function getCorporatePracticeVisual(name, index = 0) {
+  if (CORPORATE_PRACTICE_VISUALS[name]) return CORPORATE_PRACTICE_VISUALS[name];
+  const label = String(name || '');
+  for (const [pattern, key] of PRACTICE_VISUAL_KEYWORDS) {
+    if (pattern.test(label)) return CORPORATE_PRACTICE_VISUALS[key];
+  }
+  return PRACTICE_VISUAL_FALLBACK[index % PRACTICE_VISUAL_FALLBACK.length];
+}

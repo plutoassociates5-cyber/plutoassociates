@@ -1,5 +1,5 @@
 import { CorporatePictureCard } from './CorporateServicesShowcase';
-import { CORPORATE_PRACTICE_VISUALS } from '../services/corporateShowcase';
+import { getCorporatePracticeVisual } from '../services/corporateShowcase';
 
 export default function CorporatePracticeServices({ services, heading }) {
   if (!services || services.length === 0) return null;
@@ -17,7 +17,7 @@ export default function CorporatePracticeServices({ services, heading }) {
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6">
         {services.map((name, index) => {
-          const visual = CORPORATE_PRACTICE_VISUALS[index] || CORPORATE_PRACTICE_VISUALS[0];
+          const visual = getCorporatePracticeVisual(name, index);
           return (
             <CorporatePictureCard
               key={name}
