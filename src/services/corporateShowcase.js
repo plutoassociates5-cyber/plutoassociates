@@ -8,63 +8,132 @@
  */
 export const CORPORATE_SHOWCASE = {
   'company-registration-incorporation': {
-    image: '/images/company-registration-nepal-2026.jpg',
+    image: '/images/corporate-formation-nepal.jpg',
     kicker: 'Formation',
     blurb:
       'Private companies, branches and representative offices, from name reservation to PAN, VAT and ward registration.',
   },
   'foreign-direct-investment-fdi': {
-    image: '/images/fdi-investment-nepal.jpg',
+    image: '/images/fdi-business-meeting-nepal.jpg',
     kicker: 'Foreign investment',
     blurb:
       'Entry route, sector eligibility, Department of Industry approval and capital recording with Nepal Rastra Bank.',
   },
   'corporate-compliance-governance': {
-    image: '/images/corporate-law-nepal.jpg',
+    image: '/images/corporate-governance-boardroom.jpg',
     kicker: 'Governance',
     blurb:
       'Board resolutions, statutory registers, annual returns and the filings that keep a company in good standing.',
   },
   'business-licensing': {
-    image: '/images/company-registration-steps-nepal.jpg',
+    image: '/images/business-licensing-approval.jpg',
     kicker: 'Licensing',
     blurb:
       'Sector licences, operating approvals and renewals for regulated businesses, coordinated with incorporation.',
   },
   'mergers-acquisitions-restructuring': {
-    image: '/images/company-registration-nepal.jpg',
+    image: '/images/mergers-acquisitions-handshake.jpg',
     kicker: 'Transactions',
     blurb:
       'Share purchases, asset deals, mergers, demergers and post-deal integration, from term sheet to closing.',
   },
   'legal-due-diligence': {
-    image: '/images/minimum-investment-check-nepal.jpg',
+    image: '/images/legal-due-diligence-review.jpg',
     kicker: 'Due diligence',
     blurb:
       'Corporate, regulatory, land and litigation checks before you sign, invest or take a controlling stake.',
   },
   'commercial-contracts-agreements': {
-    image: '/images/property-ownership-nepal.jpg',
+    image: '/images/commercial-contracts-signing.jpg',
     kicker: 'Contracts',
     blurb:
       'Supply, service, distribution, manufacturing and technology agreements drafted for enforceability in Nepal.',
   },
   'shareholder-founders-agreements': {
-    image: '/images/branch-liaison-subsidiary-nepal-2026.jpg',
+    image: '/images/founders-agreement-meeting.jpg',
     kicker: 'Founders',
     blurb:
       'Founders arrangements, shareholder rights, reserved matters, transfer restrictions, exits and deadlock.',
   },
   'tax-vat-pan-compliance': {
-    image: '/images/pan-vat-tax-nepal.jpg',
+    image: '/images/tax-vat-documents.jpg',
     kicker: 'Tax',
     blurb:
       'PAN and VAT registration, returns, assessments and transaction-level tax advice for companies and investors.',
   },
 };
 
+export const CORPORATE_SERVICE_ORDER = [
+  'company-registration-incorporation',
+  'foreign-direct-investment-fdi',
+  'business-licensing',
+  'corporate-compliance-governance',
+  'shareholder-founders-agreements',
+  'tax-vat-pan-compliance',
+  'legal-due-diligence',
+  'mergers-acquisitions-restructuring',
+  'commercial-contracts-agreements',
+];
+
+export const CORPORATE_SERVICE_PHASES = [
+  {
+    id: 'establish',
+    number: '01',
+    label: 'Establish',
+    title: 'Set up and enter the market',
+    blurb:
+      'Choose the right vehicle, secure approvals and complete the registrations and licences your business needs.',
+    slugs: [
+      'company-registration-incorporation',
+      'foreign-direct-investment-fdi',
+      'business-licensing',
+    ],
+  },
+  {
+    id: 'govern',
+    number: '02',
+    label: 'Govern',
+    title: 'Run a compliant company',
+    blurb:
+      'Keep board process, shareholder arrangements and tax filings in order as the business grows.',
+    slugs: [
+      'corporate-compliance-governance',
+      'shareholder-founders-agreements',
+      'tax-vat-pan-compliance',
+    ],
+  },
+  {
+    id: 'transact',
+    number: '03',
+    label: 'Transact',
+    title: 'Test, negotiate and close',
+    blurb:
+      'Check the position before signing, document the deal and manage the transaction through to closing.',
+    slugs: [
+      'legal-due-diligence',
+      'mergers-acquisitions-restructuring',
+      'commercial-contracts-agreements',
+    ],
+  },
+];
+
 export function getCorporateShowcase(slug) {
   return CORPORATE_SHOWCASE[slug] || null;
+}
+
+export function orderCorporateServices(services) {
+  const bySlug = new Map((services || []).map((service) => [service.slug, service]));
+  const ordered = CORPORATE_SERVICE_ORDER.map((slug) => bySlug.get(slug)).filter(Boolean);
+  const known = new Set(CORPORATE_SERVICE_ORDER);
+  return [...ordered, ...(services || []).filter((service) => !known.has(service.slug))];
+}
+
+export function groupCorporateServicesByPhase(services) {
+  const ordered = orderCorporateServices(services);
+  return CORPORATE_SERVICE_PHASES.map((phase) => ({
+    ...phase,
+    services: ordered.filter((service) => phase.slugs.includes(service.slug)),
+  })).filter((phase) => phase.services.length > 0);
 }
 
 /**
@@ -76,49 +145,49 @@ export function getCorporateShowcase(slug) {
 export const CORPORATE_PRACTICE_VISUALS = [
   {
     to: '/services/company-registration-incorporation/',
-    image: '/images/company-registration-nepal-2026.jpg',
+    image: '/images/corporate-formation-nepal.jpg',
     kicker: 'Formation',
     blurb: 'Incorporate, structure capital and complete the post-registration registrations.',
   },
   {
     to: '/services/corporate-compliance-governance/',
-    image: '/images/corporate-law-nepal.jpg',
+    image: '/images/corporate-governance-boardroom.jpg',
     kicker: 'Governance',
     blurb: 'Board process, shareholder support and a clean statutory record.',
   },
   {
     to: '/services/mergers-acquisitions-restructuring/',
-    image: '/images/company-registration-nepal.jpg',
+    image: '/images/mergers-acquisitions-handshake.jpg',
     kicker: 'M&A',
     blurb: 'Mergers, amalgamations and acquisitions, from term sheet to closing.',
   },
   {
     to: '/services/legal-due-diligence/',
-    image: '/images/minimum-investment-check-nepal.jpg',
+    image: '/images/legal-due-diligence-review.jpg',
     kicker: 'Due diligence',
     blurb: 'Legal and financial checks before you sign or invest.',
   },
   {
     to: '/services/commercial-contracts-agreements/',
-    image: '/images/property-ownership-nepal.jpg',
+    image: '/images/commercial-contracts-signing.jpg',
     kicker: 'Contracts',
     blurb: 'Commercial and technology agreements negotiated for enforceability.',
   },
   {
     to: '/services/shareholder-founders-agreements/',
-    image: '/images/branch-liaison-subsidiary-nepal-2026.jpg',
+    image: '/images/founders-agreement-meeting.jpg',
     kicker: 'Founders',
     blurb: "Founders' and joint-venture terms that hold under pressure.",
   },
   {
     to: '/services/corporate-compliance-governance/',
-    image: '/images/company-registration-steps-nepal.jpg',
+    image: '/images/tax-vat-documents.jpg',
     kicker: 'Filings',
     blurb: 'Annual returns, registers and Companies Act record-keeping.',
   },
   {
     to: '/services/mergers-acquisitions-restructuring/',
-    image: '/images/branch-liaison-subsidiary-comparison.jpg',
+    image: '/images/corporate-law-team-meeting.jpg',
     kicker: 'Restructuring',
     blurb: 'Shareholding changes, group reorganisation and exit planning.',
   },

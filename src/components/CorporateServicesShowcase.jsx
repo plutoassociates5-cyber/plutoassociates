@@ -1,5 +1,9 @@
 import { Link } from 'react-router-dom';
-import { CORPORATE_SHOWCASE } from '../services/corporateShowcase';
+import {
+  CORPORATE_SHOWCASE,
+  groupCorporateServicesByPhase,
+  orderCorporateServices,
+} from '../services/corporateShowcase';
 
 function ServiceCard({ service, index }) {
   const visual = CORPORATE_SHOWCASE[service.slug] || {};
@@ -33,7 +37,7 @@ export function CorporatePictureCard({
     >
       <div className="relative aspect-[16/10] overflow-hidden bg-[#e9edf1]">
         <img
-          src={image || '/images/corporate-law-nepal.jpg'}
+          src={image || '/images/corporate-law-team-meeting.jpg'}
           alt=""
           aria-hidden="true"
           loading="lazy"
@@ -74,6 +78,9 @@ export function CorporatePictureCard({
 export default function CorporateServicesShowcase({ group }) {
   if (!group || !group.services.length) return null;
 
+  const ordered = orderCorporateServices(group.services);
+  const phases = groupCorporateServicesByPhase(group.services);
+
   return (
     <section id="group-business" className="scroll-mt-28 bg-[#f6f7f8] py-16 lg:py-24">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
@@ -94,8 +101,8 @@ export default function CorporateServicesShowcase({ group }) {
 
           <div className="lg:pb-1">
             <p className="text-sm leading-relaxed text-text-body sm:text-[0.95rem]">
-              {group.intro} The nine services below cover incorporation, foreign investment,
-              governance, transactions, contracts and tax compliance.
+              {group.intro} The nine services below are arranged in the order a company usually
+              needs them: establish the entity, govern it properly, then test and close transactions.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-5">
               <span className="font-serif text-3xl leading-none text-navy">
@@ -116,13 +123,39 @@ export default function CorporateServicesShowcase({ group }) {
           </div>
         </div>
 
-        <div className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-6">
-          {group.services.map((service, index) => (
-            <ServiceCard key={service.id} service={service} index={index} />
+        <div className="mt-4 lg:mt-6">
+          {phases.map((phase) => (
+            <section key={phase.id} className="mt-8 lg:mt-10">
+              <div className="grid gap-4 border-t border-navy/15 pt-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] sm:items-end sm:gap-10">
+                <div className="flex items-start gap-4">
+                  <span className="font-serif text-[2rem] leading-none text-gold/80">
+                    {phase.number}
+                  </span>
+                  <div>
+                    <span className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-gold">
+                      {phase.label}
+                    </span>
+                    <h3 className="mt-1 font-serif text-[1.25rem] leading-tight text-navy">
+                      {phase.title}
+                    </h3>
+                  </div>
+                </div>
+                <p className="text-sm leading-relaxed text-text-light sm:text-right">
+                  {phase.blurb}
+                </p>
+              </div>
+
+              <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+                {phase.services.map((service) => {
+                  const index = ordered.findIndex((item) => item.id === service.id);
+                  return <ServiceCard key={service.id} service={service} index={index} />;
+                })}
+              </div>
+            </section>
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 border-t border-navy/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-navy/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-2xl text-sm leading-relaxed text-text-body">
             Not sure which service fits? Describe the matter and we will tell you what is required,
             what it costs and how long it should take.

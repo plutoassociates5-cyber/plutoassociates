@@ -8,6 +8,7 @@ import { getHomepage } from '../utils/contentStore';
 import { getPublishedArticles } from '../seo';
 import { getGuides } from '../content/propertyGuides';
 import { getPublishedServices } from '../services/store';
+import { orderCorporateServices } from '../services/corporateShowcase';
 import hero1 from '../assets/hero-1.jpeg';
 import hero2 from '../assets/hero-2.jpeg';
 import hero3 from '../assets/hero-3.jpeg';
@@ -50,7 +51,7 @@ const PROCESS = [
 
 export default function HomePage() {
   const hp = getHomepage();
-  const corporateServices = getPublishedServices();
+  const corporateServices = orderCorporateServices(getPublishedServices());
   const guides = getGuides();
   const allArticles = getPublishedArticles()
     .slice()
@@ -188,8 +189,8 @@ export default function HomePage() {
               <div className="reveal-left-anim lg:sticky lg:top-28">
                 <div className="relative overflow-hidden bg-navy">
                   <img
-                    src="/images/corporate-law-nepal.jpg"
-                    alt="Pluto Associates corporate legal team advising a client in Kathmandu"
+                    src="/images/corporate-law-team-meeting.jpg"
+                    alt="Corporate lawyers meeting with a client in Kathmandu"
                     title="Corporate legal services in Nepal"
                     loading="lazy"
                     className="h-[340px] w-full object-cover opacity-90 sm:h-[420px] lg:h-[500px]"
