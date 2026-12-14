@@ -5,7 +5,7 @@ import PublicFooter from '../components/PublicFooter';
 import { WhatsAppPopup } from '../components/PublicUtils';
 import hero1 from '../assets/hero-1.jpeg';
 import { getServiceBySlug, getPublishedServices } from '../services/store';
-import { getPublishedArticles } from '../seo';
+import { getArticlesForService } from '../services/hubLinks';
 import { getGroupById } from '../services/taxonomy';
 import { getCorporateShowcase } from '../services/corporateShowcase';
 
@@ -23,11 +23,7 @@ export default function ServiceDetailPage() {
 
   const articles = useMemo(() => {
     if (!service) return [];
-    const keywords = [service.name, service.category].filter(Boolean).map((k) => k.toLowerCase());
-    const hits = getPublishedArticles().filter((a) =>
-      keywords.some((k) => `${a.title || ''} ${a.excerpt || ''} ${a.category || ''}`.toLowerCase().includes(k)),
-    );
-    return hits.slice(0, 3);
+    return getArticlesForService(service.slug, 6);
   }, [service]);
 
   if (!service) {
@@ -239,10 +235,11 @@ export default function ServiceDetailPage() {
             {/* Related publications */}
             {articles.length > 0 && (
               <div>
-                <h2 className="font-serif text-navy text-xl mb-5">Related insights</h2>
-                <div className="grid sm:grid-cols-3 gap-4">
+                <h2 className="font-serif text-navy text-xl mb-2">Key Legal Guides &amp; Regulatory Briefs</h2>
+                <p className="text-text-body text-sm mb-5">Flagship guides and briefs related to {service.name.toLowerCase()} in Nepal.</p>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {articles.map((a) => (
-                    <Link key={a.slug} to={'/publications/' + a.slug} className="group bg-white border border-light-gray rounded-xl p-5 no-underline transition-all duration-300 hover:border-gold hover:shadow-lg hover:shadow-navy/5">
+                    <Link key={a.slug} to={'/publications/' + a.slug + '/'} className="group bg-white border border-light-gray rounded-xl p-5 no-underline transition-all duration-300 hover:border-gold hover:shadow-lg hover:shadow-navy/5">
                       <span className="text-[0.65rem] uppercase tracking-wider text-text-light">{a.category || 'Insight'}</span>
                       <h3 className="font-serif text-navy text-sm mt-2 mb-1.5 leading-snug group-hover:text-gold transition-colors">{a.title}</h3>
                       <span className="text-xs text-gold">Read →</span>

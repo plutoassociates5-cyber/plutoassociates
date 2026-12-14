@@ -5,6 +5,7 @@ import { WhatsAppPopup } from '../components/PublicUtils';
 import { findArticleBySlug, getPublishedArticles } from '../seo';
 import { readingTime } from '../utils/storage';
 import { withArticleCta } from '../utils/articleCta';
+import { getHubForArticle, getRelatedSpokes, splitArticleHtml } from '../services/hubLinks';
 
 const CATEGORY_LABELS = {
   general: 'General', fdi: 'FDI & Investment', corporate: 'Corporate Law',
@@ -60,15 +61,11 @@ export default function ArticlePage() {
   const prevArticle = index > 0 ? sorted[index - 1] : null;
   const nextArticle = index !== -1 && index < sorted.length - 1 ? sorted[index + 1] : null;
 
-  const related = published
-    .filter((a) => a.id !== article.id && a.category === article.category)
-    .slice(0, 3);
+  const relatedPool = getRelatedSpokes(article, 4);
 
-  const relatedPool = related.length
-    ? related
-    : published.filter((a) => a.id !== article.id).slice(0, 3);
-
+  const hub = getHubForArticle(article);
   const articleContent = withArticleCta(article.content || '', getCategoryLabel(article.category));
+  const [firstHtml, secondHtml] = splitArticleHtml(articleContent);
 
   return (
     <div>
@@ -126,7 +123,38 @@ export default function ArticlePage() {
             <p className="font-serif text-xl text-navy leading-relaxed mb-8">{article.excerpt}</p>
           )}
 
-          <div className="article-content text-text-body leading-relaxed" dangerouslySetInnerHTML={{ __html: articleContent }} />
+          <div className="mb-8 border-l-4 border-gold bg-off-white px-5 py-4">
+            <div className="text-[0.68rem] font-semibold uppercase tracking-[1.5px] text-gold mb-1">
+              {hub.label}
+            </div>
+            <p className="text-sm text-text-body leading-relaxed">
+              {hub.intro}{' '}
+              <Link to={hub.primaryPath} className="text-navy font-semibold underline underline-offset-2 no-underline hover:text-gold">
+                {hub.hubAnchor} →
+              </Link>
+            </p>
+          </div>
+
+          <div className="article-content text-text-body leading-relaxed" dangerouslySetInnerHTML={{ __html: firstHtml }} />
+
+          {secondHtml && (
+            <div className="my-10 border-l-4 border-gold bg-navy rounded-r-xl px-6 py-6 sm:px-8">
+              <div className="text-[0.68rem] font-semibold uppercase tracking-[1.5px] text-gold mb-2">Next step</div>
+              <p className="font-serif text-white text-lg leading-relaxed mb-4">{hub.midText}</p>
+              <div className="flex flex-wrap gap-3">
+                <Link to="/contact/" className="inline-flex items-center px-5 py-2.5 bg-gold text-navy text-sm font-semibold no-underline hover:bg-white transition-colors duration-300">
+                  {hub.ctaLabel} →
+                </Link>
+                {hub.service && (
+                  <Link to={hub.service} className="inline-flex items-center px-5 py-2.5 border border-white/30 text-white text-sm font-semibold no-underline hover:border-gold hover:text-gold transition-colors duration-300">
+                    View {hub.serviceLabel}
+                  </Link>
+                )}
+              </div>
+            </div>
+          )}
+
+          {secondHtml && <div className="article-content text-text-body leading-relaxed" dangerouslySetInnerHTML={{ __html: secondHtml }} />}
 
           {article.tags && article.tags.length > 0 && (
             <div className="mt-10 pt-6 border-t border-light-gray">
@@ -199,18 +227,19 @@ export default function ArticlePage() {
 
       <section className="py-20 lg:py-24 text-center relative overflow-hidden bg-gradient-to-br from-teal to-navy">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-[clamp(1.8rem,3.5vw,2.6rem)] text-white font-semibold mb-4">Need Legal Guidance?</h2>
+          <h2 className="font-serif text-[clamp(1.8rem,3.5vw,2.6rem)] text-white font-semibold mb-4">{hub.ctaHeading}</h2>
           <p className="text-white/70 text-base mb-8 max-w-2xl mx-auto">
-            Our team provides practical legal advice tailored to your situation in Nepal.
+            {hub.ctaBody}
           </p>
           <div className="flex justify-center gap-4 flex-wrap relative z-10">
             <Link to="/contact/" className="inline-flex items-center gap-3 px-8 py-3.5 bg-gold text-navy font-sans text-sm font-semibold border-2 border-gold cursor-pointer transition-all duration-300 hover:bg-navy hover:text-gold no-underline">
-              Request a Consultation →
+              {hub.ctaLabel} →
             </Link>
-            <Link to="/publications/" className="inline-flex items-center gap-3 px-8 py-3.5 border-2 border-gold text-gold font-sans text-sm font-semibold cursor-pointer transition-all duration-300 hover:bg-gold hover:text-navy no-underline">
-              All Publications
+            <Link to={hub.primaryPath} className="inline-flex items-center gap-3 px-8 py-3.5 border-2 border-gold text-gold font-sans text-sm font-semibold cursor-pointer transition-all duration-300 hover:bg-gold hover:text-navy no-underline">
+              {hub.hubAnchor} →
             </Link>
           </div>
+          <Link to="/publications/" className="inline-block mt-6 text-xs text-white/60 no-underline hover:text-gold">All Publications</Link>
         </div>
       </section>
 

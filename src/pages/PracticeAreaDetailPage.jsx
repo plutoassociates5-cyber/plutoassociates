@@ -7,7 +7,7 @@ import { WhatsAppPopup } from '../components/PublicUtils';
 import { getPracticeAreas } from '../utils/contentStore';
 import { getPublishedFaqs } from '../knowledge/faqEngine';
 import { getAllFaqCategories } from '../knowledge/faqCategories';
-import { getPublishedArticles } from '../seo';
+import { getArticlesForPracticeArea } from '../services/hubLinks';
 import { getGuides } from '../content/propertyGuides';
 
 function formatDate(d) {
@@ -30,9 +30,7 @@ export default function PracticeAreaDetailPage() {
     .filter((f) => faqCatIds.includes(f.category))
     .sort((a, b) => Number(b.category === slug) - Number(a.category === slug));
   const areaFaqs = area?.faqLimit ? sortedAreaFaqs.slice(0, area.faqLimit) : sortedAreaFaqs;
-  const related = getPublishedArticles()
-    .filter((a) => a.status === 'published' && a.category === area?.id)
-    .slice(0, 3);
+  const related = area ? getArticlesForPracticeArea(area.id, 6) : [];
   const areaGuides = getGuides().filter((g) => g.practiceAreas.includes(slug));
 
   useEffect(() => {
@@ -215,10 +213,10 @@ export default function PracticeAreaDetailPage() {
 
       <section className="py-14 border-t border-gray bg-off-white">
         <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-2xl text-navy mb-2">Related Publications</h2>
-          <p className="text-text-body mb-7">Articles and guides related to this practice area from our team.</p>
+          <h2 className="font-serif text-2xl text-navy mb-2">Key Legal Guides &amp; Regulatory Briefs</h2>
+          <p className="text-text-body mb-7">Flagship guides and briefs from our team on {area.title.toLowerCase()} in Nepal.</p>
           {related.length === 0 ? (
-            <p className="text-text-light">No publications yet in this area.</p>
+            <p className="text-text-light">No guides published in this area yet.</p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
               {related.map((a) => (
